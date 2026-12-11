@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-205153-0C11-CubicAverageTimeForTwoHoffmannParityClassifiers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each rule $A\\in\\{\\mathrm{HB},\\mathrm{HC}\\}$, let $T_A(n)$ be the expected number of microsteps until the process first reaches the all-zero or all-one configuration. The hitting time is zero from either homogeneous configuration and is $+\\infty$ on a run that never reaches one. The expectation averages over both the initial configuration and the site selections.\n\nProve that there exist a real $C>0$ and a natural number $N$ such that for every positive odd integer $n\\ge N$,\n$$\nT_{\\mathrm{HB}}(n)\\le C n^3\\qquad\\text{and}\\qquad T_{\\mathrm{HC}}(n)\\le C n^3.\n$$",
+          "title": "Hoffmann’s cubic average classification time conjecture for HB and HC",
+          "value": "The conjecture asks for a uniform asymptotic upper bound on the exact expected classification time of each of Hoffmann’s two rules. Such a bound would establish the time scale suggested by the simulations as the ring size increases through odd values."
+        },
+        "zh": {
+          "statement": "对每个规则 $A\\in\\{\\mathrm{HB},\\mathrm{HC}\\}$，令 $T_A(n)$ 为过程首次到达全零或全一配置所需微步数的期望。若初始配置已为全零或全一，首次到达时间为零。若某次运行始终未到达任一齐次配置，则该次的首次到达时间为 $+\\infty$。期望同时对初始配置和格点选取取平均。\n\n证明存在实数 $C>0$ 和自然数 $N$，使得对每个满足 $n\\ge N$ 的正奇数 $n$，\n$$\nT_{\\mathrm{HB}}(n)\\le C n^3,\\qquad T_{\\mathrm{HC}}(n)\\le C n^3.\n$$",
+          "title": "霍夫曼关于 HB 和 HC 平均分类时间的三次方上界猜想",
+          "value": "这一猜想要求对霍夫曼提出的两条规则各自的平均分类时间给出统一的渐近上界。若能证明，就能确定在奇数环长不断增大时，模拟所提示的时间尺度确实给出了上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rolf Hoffmann"
+        ],
+        "locator": "Section Four, subsection One, page Eight",
+        "path": "README.md",
+        "prior_credit": "Rolf Hoffmann defined both rules and proposed the cubic upper bound based on simulations. His paper cites Nazim Fatès for the balanced parity rule used for comparison.",
+        "revision": "8b2634d3f25463b1348c0047d45da9c98a907af8",
+        "sha256": "031ce2440697ed362444e30bd6fe807eb3587342d805c2215f3b721fbb9913b4"
+      },
+      "state": "preparing",
+      "target_digest": "d1a56e0c85d81f1b6bbffcc1d649a363b5c40982333dd70645ced3ada7fd1900"
+    }
+  }
 }
