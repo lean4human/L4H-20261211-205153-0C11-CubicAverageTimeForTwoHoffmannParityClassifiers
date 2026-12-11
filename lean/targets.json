@@ -24,6 +24,30 @@
           "value": "这一猜想要求对霍夫曼提出的两条规则各自的平均分类时间给出统一的渐近上界。若能证明，就能确定在奇数环长不断增大时，模拟所提示的时间尺度确实给出了上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Both homogeneous starts have time zero and contribute zero tails. At length one all states are homogeneous and no update is active. Positive probability of an infinite run yields an infinite mean.",
+        "correspondence": {
+          "conclusion": "One positive real coefficient and one natural threshold give a cubic upper bound for the extended nonnegative mean of each rule at every positive odd size at or above the threshold.",
+          "correspondence": "Finite sums represent the uniform starting distribution and the uniform update choices. Homogeneity is absorbing, so the probability of nonhomogeneity after each step gives the corresponding tail of the first hitting time.",
+          "definitions": "Sections One and Two specify the cyclic binary ring, the local indices, and uniform asynchronous site selection. Section Three, subsections Five and Six specify both activation predicates. Section Four defines the mean over uniform initial states in microsteps.",
+          "hypotheses": "Ring sizes are positive and odd. A run fixes one of the two rules, starts from a uniform labelled binary configuration, and makes independent uniform site choices at each microstep.",
+          "reviewer": "site-review-X2GKwqiEPYNEHLXdZf5TJMWzw-PhJYS_Y5GFo8poX2w",
+          "scope": "The conjecture concerns the asymptotic upper bound for HB and HC. The same section separately asks about exact equality of the means for F and HA, correctness at every odd length, and exact evaluation.",
+          "source_statement": "Section Four, subsection One, page Eight of arXiv version one explicitly asks for a proof of a cubic average classification time upper bound for both of Hoffmann’s rules HB and HC."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its transition, indicator, recurrence, and mean locally. It uses the paper’s cyclic update, two rule predicates, and performance measure.",
+        "domains": "Ring lengths and microstep indices are natural numbers, locations are cyclic finite residues, and configurations assign a Boolean state to every location. The mean takes values in the extended nonnegative reals.",
+        "evidence": {
+          "audit_sha256": "e9083faf3d06bacfeab4ab2d70468882d1e91881114888f2548c3dc8bc25f99f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d0afb9a18b6d7c29b4116bd0325ba16e0733ed9ed54c5d279451ea1935d8d1ec"
+        },
+        "nonvacuity": "For every threshold there are arbitrarily large positive odd lengths. All two valued assignments participate, and mixed configurations have a positive time zero tail when the length exceeds one.",
+        "preparer": "site-publication-8b2634d3f25463b1348c0047d45da9c98a907af8",
+        "reviewer": "site-review-X2GKwqiEPYNEHLXdZf5TJMWzw-PhJYS_Y5GFo8poX2w",
+        "source_sha256": "031ce2440697ed362444e30bd6fe807eb3587342d805c2215f3b721fbb9913b4",
+        "target_digest": "d1a56e0c85d81f1b6bbffcc1d649a363b5c40982333dd70645ced3ada7fd1900"
+      },
       "source": {
         "authors": [
           "Rolf Hoffmann"
@@ -34,7 +58,7 @@
         "revision": "8b2634d3f25463b1348c0047d45da9c98a907af8",
         "sha256": "031ce2440697ed362444e30bd6fe807eb3587342d805c2215f3b721fbb9913b4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d1a56e0c85d81f1b6bbffcc1d649a363b5c40982333dd70645ced3ada7fd1900"
     }
   }

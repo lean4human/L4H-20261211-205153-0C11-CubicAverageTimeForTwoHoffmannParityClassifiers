@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Subtracting one at site zero wraps to the last site. Repeated indices at small sizes consistently read the same bit.",
+      "clause": "cyclic-binary-ring",
+      "conclusion": "Finite index arithmetic agrees with reduction modulo the ring length for all four neighborhood reads.",
+      "definitions": "Configurations are Boolean functions on cyclic finite indices. The local update reads the left, selected, next, and second next sites.",
+      "dependencies": "Sections One and Two, pages One and Two define the binary cyclic ring and the four neighborhood indices.",
+      "hypotheses": "The nonzero instance provides positivity and the oddness premise selects the parity problem domain.",
+      "nonvacuity": "Each positive length has at least one site, and odd sizes occur above each threshold.",
+      "quantifiers": "The universal length ranges over positive odd naturals at or above the chosen threshold. The transition is defined at every site.",
+      "scope_and_credit": "Hoffmann uses this cyclic model for his rules and credits the balanced rule of Fatès as inspiration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant word is fixed because both exterior differences are false. This includes length one, where the central indices coincide.",
+      "clause": "two-rule-update",
+      "conclusion": "The transition realizes the six active four bit patterns of HB and the four active four bit patterns of HC.",
+      "definitions": "Both rules require equal central bits. The true parameter gives HB with either exterior inequality, while the false parameter gives HC with the left inequality.",
+      "dependencies": "Section Two gives the simultaneous update convention. Section Three, subsections Five and Six on page Six give both activation predicates and action lists.",
+      "hypotheses": "All comparisons read the pre-update configuration. When active, the two specified bits are complemented simultaneously and other bits are fixed.",
+      "nonvacuity": "On a five cell ring the local pattern one, zero, zero, one activates both rules. Zero, zero, zero, one activates HB alone.",
+      "quantifiers": "The Boolean rule parameter is bound outside the transition and recurrence, so each run uses a fixed rule.",
+      "scope_and_credit": "Hoffmann introduced HB and HC and gives separate activation predicates for them and for Fatès’s comparison rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When all sites are inactive, the average equals the previous value. At length one the sole site has probability one.",
+      "clause": "uniform-site-microsteps",
+      "conclusion": "An inactive choice contributes the previous tail at the same configuration and still counts as a microstep.",
+      "definitions": "The individual summand evaluates the previous tail function at the selected transition. Dividing by the ring length assigns equal probability to all sites.",
+      "dependencies": "Section Two specifies fully asynchronous updates. Section Four counts microsteps and the matrices in Appendices Eight point Three and Eight point Four use counts divided by length.",
+      "hypotheses": "Each microstep has a uniform selection conditional on the state and earlier selections. The recurrence composes the same transition probabilities.",
+      "nonvacuity": "Positive length makes the site average well defined. Each site receives positive probability whether or not it is active.",
+      "quantifiers": "At each successor time and for every current state, the sum includes every site with the same fixed transition rule.",
+      "scope_and_credit": "The time unit is the microstep used by Hoffmann to compare the two classifiers under uniform asynchronous updating.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A homogeneous start gives zero even in the zeroth tail. Positive probability of never hitting forces the tail sum to be infinite.",
+      "clause": "first-hitting-time",
+      "conclusion": "After any number of steps nonhomogeneity is equivalent to the first hitting time being strictly larger than that number. The sum gives its extended expectation.",
+      "definitions": "The live indicator compares all cells with cell zero and vanishes precisely on the two homogeneous configurations.",
+      "dependencies": "Section One names both parity outcomes and Section Four defines time to classification. For nonnegative integer valued times the tail sum also covers infinite outcomes.",
+      "hypotheses": "Both constant configurations are absorbing because the activation predicate requires an exterior difference. The recurrence uses the independent site law.",
+      "nonvacuity": "A mixed initial configuration gives a positive zeroth tail. Both constant configurations are possible initial choices with zero tails.",
+      "quantifiers": "For each rule and each start, the tail is defined at every natural time. The tail sum starts at time zero.",
+      "scope_and_credit": "On a ring of odd length greater than one, flipping two equal bits preserves parity. If homogeneity is reached, it is the class specified by Hoffmann.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both constant states count toward the denominator while contributing zero. At length one these two states exhaust the starts.",
+      "clause": "uniform-initial-mean",
+      "conclusion": "Averaging the nonnegative tails over the starts and then summing gives the expectation over both sources of randomness.",
+      "definitions": "There are two possible values at each labelled site. The denominator is two raised to the ring length, giving equal mass to every configuration.",
+      "dependencies": "Section Four, page Eight averages conditional mean classification times for uniform random initial configurations.",
+      "hypotheses": "The uniform initial configuration is independent of later site selections. The conditional tail recurrence accounts for the site randomness.",
+      "nonvacuity": "The positive denominator covers starts of both parities, and mixed starts occur at each odd length greater than one.",
+      "quantifiers": "At each natural time the sum ranges over all Boolean functions on the cyclic site type.",
+      "scope_and_credit": "The mean follows Hoffmann’s stated performance measure over all labelled starts. The later finite simulation tables group starts by symmetry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every eligible infinite mean violates the inequality against a finite cubic quantity. The natural threshold expresses eventual growth.",
+      "clause": "eventual-cubic-bound",
+      "conclusion": "The target takes each mean as the left side of an upper bound. Two separate bounds can share the maxima of their coefficients and of their thresholds.",
+      "definitions": "The cubic bound is the finite extended nonnegative real associated to the coefficient times the real cube of the length.",
+      "dependencies": "Section Four, subsection One, page Eight explicitly calls for the proof. Figure One and the conclusion present simulation evidence.",
+      "hypotheses": "Eligible lengths are positive odd naturals at or above the threshold. The coefficient is strictly positive.",
+      "nonvacuity": "Every natural threshold leaves arbitrarily large positive odd lengths, and the rule parameter takes both possible values.",
+      "quantifiers": "One real coefficient and one natural threshold are existentially quantified before every eligible length and the Boolean rule parameter.",
+      "scope_and_credit": "The original conjecture is Hoffmann’s. The exact equality for F and HA, general odd size correctness, and exact evaluation are separate requests in the source.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d0afb9a18b6d7c29b4116bd0325ba16e0733ed9ed54c5d279451ea1935d8d1ec",
+  "repository": "lean4human/L4H-20261211-205153-0C11-CubicAverageTimeForTwoHoffmannParityClassifiers",
+  "reviewer_operation": "site-review-X2GKwqiEPYNEHLXdZf5TJMWzw-PhJYS_Y5GFo8poX2w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Hoffmann’s first arXiv version explicitly calls for a proof of a cubic average classification time bound for HB and HC in Section Four, subsection One. The frozen statement preserves the positive odd cyclic domain, both activation predicates, simultaneous updates, uniform independent microsteps, labelled initial averaging, and the eventual upper bound. Absorption makes the nonhomogeneity recurrence a first hitting time tail recurrence. The extended nonnegative sum includes the possibility of infinite hitting time. A common coefficient and threshold are equivalent to two separate upper bounds by taking maxima. The adjacent exact equality, correctness, and exact evaluation questions have their own scope.",
+  "source_digest": "031ce2440697ed362444e30bd6fe807eb3587342d805c2215f3b721fbb9913b4",
+  "target_id": "proposition"
+}

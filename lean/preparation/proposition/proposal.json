@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive odd integer. Label the cells of a binary ring by $\\mathbb Z/n\\mathbb Z$",
+      "id": "cyclic-binary-ring",
+      "lean_fragment": "    ∀ (n : ℕ) [NeZero n], Odd n → threshold ≤ n →\n      ∀ useRightNeighbor : Bool,\n        let step (x : Fin n → Bool) (i : Fin n) : Fin n → Bool :=\n          let left := x (i - 1)\n          let center := x i\n          let right := x (i + 1)\n          let farRight := x (i + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the chosen rule, flip the two bits at $i$ and $i+1$ simultaneously exactly when its condition holds.\n$$\n\\begin{aligned}\n\\mathrm{HB}&\\colon (Z=R)\\land\\bigl((L\\ne Z)\\lor(R\\ne Q)\\bigr),\\\\\n\\mathrm{HC}&\\colon (Z=R)\\land(L\\ne Z).\n\\end{aligned}\n$$\nAll other bits remain fixed.",
+      "id": "two-rule-update",
+      "lean_fragment": "        let step (x : Fin n → Bool) (i : Fin n) : Fin n → Bool :=\n          let left := x (i - 1)\n          let center := x i\n          let right := x (i + 1)\n          let farRight := x (i + 2)\n          if (center == right) &&\n              ((left != center) || (useRightNeighbor && (right != farRight))) then\n            fun j => if j = i ∨ j = i + 1 then !x j else x j\n          else x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix one rule for the entire run. At each microstep choose a site $i$ uniformly, independently of the starting configuration and all earlier choices.",
+      "id": "uniform-site-microsteps",
+      "lean_fragment": "          else x\n        let live (x : Fin n → Bool) : ℚ :=\n          if ∀ i : Fin n, x i = x 0 then 0 else 1\n        let survival : ℕ → (Fin n → Bool) → ℚ :=\n          Nat.rec (motive := fun _ => (Fin n → Bool) → ℚ) live\n            (fun _ previous x =>\n              (Finset.sum Finset.univ (fun i : Fin n => previous (step x i))) / (n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each rule $A\\in\\{\\mathrm{HB},\\mathrm{HC}\\}$, let $T_A(n)$ be the expected number of microsteps until the process first reaches the all-zero or all-one configuration. The hitting time is zero from either homogeneous configuration and is $+\\infty$ on a run that never reaches one. The expectation averages over both the initial configuration and the site selections.",
+      "id": "first-hitting-time",
+      "lean_fragment": "        let live (x : Fin n → Bool) : ℚ :=\n          if ∀ i : Fin n, x i = x 0 then 0 else 1\n        let survival : ℕ → (Fin n → Bool) → ℚ :=\n          Nat.rec (motive := fun _ => (Fin n → Bool) → ℚ) live\n            (fun _ previous x =>\n              (Finset.sum Finset.univ (fun i : Fin n => previous (step x i))) / (n : ℚ))\n        let mean : ENNReal :=\n          tsum (fun t : ℕ =>\n            ENNReal.ofReal\n              ((Finset.sum Finset.univ (fun x : Fin n → Bool => (survival t x : ℝ))) /\n                (2 : ℝ) ^ n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n$ be a positive odd integer. Label the cells of a binary ring by $\\mathbb Z/n\\mathbb Z$, and choose the initial configuration uniformly from all $2^n$ labelled configurations.",
+      "id": "uniform-initial-mean",
+      "lean_fragment": "        let mean : ENNReal :=\n          tsum (fun t : ℕ =>\n            ENNReal.ofReal\n              ((Finset.sum Finset.univ (fun x : Fin n → Bool => (survival t x : ℝ))) /\n                (2 : ℝ) ^ n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there exist a real $C>0$ and a natural number $N$ such that for every positive odd integer $n\\ge N$,\n$$\nT_{\\mathrm{HB}}(n)\\le C n^3\\qquad\\text{and}\\qquad T_{\\mathrm{HC}}(n)\\le C n^3.\n$$",
+      "id": "eventual-cubic-bound",
+      "lean_fragment": "  ∃ (bound : ℝ) (threshold : ℕ), 0 < bound ∧\n    ∀ (n : ℕ) [NeZero n], Odd n → threshold ≤ n →\n      ∀ useRightNeighbor : Bool,\n        let step (x : Fin n → Bool) (i : Fin n) : Fin n → Bool :=\n          let left := x (i - 1)\n          let center := x i\n          let right := x (i + 1)\n          let farRight := x (i + 2)\n          if (center == right) &&\n              ((left != center) || (useRightNeighbor && (right != farRight))) then\n            fun j => if j = i ∨ j = i + 1 then !x j else x j\n          else x\n        let live (x : Fin n → Bool) : ℚ :=\n          if ∀ i : Fin n, x i = x 0 then 0 else 1\n        let survival : ℕ → (Fin n → Bool) → ℚ :=\n          Nat.rec (motive := fun _ => (Fin n → Bool) → ℚ) live\n            (fun _ previous x =>\n              (Finset.sum Finset.univ (fun i : Fin n => previous (step x i))) / (n : ℚ))\n        let mean : ENNReal :=\n          tsum (fun t : ℕ =>\n            ENNReal.ofReal\n              ((Finset.sum Finset.univ (fun x : Fin n → Bool => (survival t x : ℝ))) /\n                (2 : ℝ) ^ n))\n        mean ≤ ENNReal.ofReal (bound * (n : ℝ) ^ 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b2634d3f25463b1348c0047d45da9c98a907af8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target models the cyclic two cell update, uniform independent site choices, and the sum of first hitting time tails. It asks for a shared positive cubic bound for both rules on all sufficiently large positive odd rings.",
+      "credit": "Rolf Hoffmann introduced rules HB and HC and proposed their cubic mean classification time bound in the first arXiv version of his paper in 2026. He credits Nazim Fatès for the balanced rule used as a comparison.",
+      "motivation": "Hoffmann’s simulations suggest that the expected number of microsteps grows at most cubically for each rule as the odd ring length increases. The conjecture asks for a rigorous bound on that exact expectation.",
+      "statement": "For each rule $A\\in\\{\\mathrm{HB},\\mathrm{HC}\\}$, let $T_A(n)$ be the expected number of microsteps until the process first reaches the all-zero or all-one configuration. The hitting time is zero from either homogeneous configuration and is $+\\infty$ on a run that never reaches one. The expectation averages over both the initial configuration and the site selections.\n\nProve that there exist a real $C>0$ and a natural number $N$ such that for every positive odd integer $n\\ge N$,\n$$\nT_{\\mathrm{HB}}(n)\\le C n^3\\qquad\\text{and}\\qquad T_{\\mathrm{HC}}(n)\\le C n^3.\n$$",
+      "title": "Hoffmann’s cubic average classification time conjecture for HB and HC"
+    },
+    "zh": {
+      "contribution": "Lean 命题用环上的双格同时更新、独立均匀的选位和首次到达时间的尾概率和定义均值。它要求两条规则在所有充分大的正奇数环长上满足同一正系数的三次方上界。",
+      "credit": "罗尔夫·霍夫曼提出 HB 和 HC 两条规则，并在 2026 年发表的论文第一版中根据模拟提出三次方平均分类时间上界。用于比较的平衡规则由纳齐姆·法泰斯提出。",
+      "motivation": "霍夫曼的模拟提示，随着奇数环长增大，两条规则的平均分类时间以微步计至多按三次方增长。猜想要求对这个精确期望给出严格上界。",
+      "statement": "对每个规则 $A\\in\\{\\mathrm{HB},\\mathrm{HC}\\}$，令 $T_A(n)$ 为过程首次到达全零或全一配置所需微步数的期望。若初始配置已为全零或全一，首次到达时间为零。若某次运行始终未到达任一齐次配置，则该次的首次到达时间为 $+\\infty$。期望同时对初始配置和格点选取取平均。\n\n证明存在实数 $C>0$ 和自然数 $N$，使得对每个满足 $n\\ge N$ 的正奇数 $n$，\n$$\nT_{\\mathrm{HB}}(n)\\le C n^3,\\qquad T_{\\mathrm{HC}}(n)\\le C n^3.\n$$",
+      "title": "霍夫曼关于 HB 和 HC 平均分类时间的三次方上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-205153-0C11-CubicAverageTimeForTwoHoffmannParityClassifiers",
+  "review_scope": {
+    "boundary_cases": "Both homogeneous starts have time zero and contribute zero tails. At length one all states are homogeneous and no update is active. Positive probability of an infinite run yields an infinite mean.",
+    "correspondence": {
+      "conclusion": "One positive real coefficient and one natural threshold give a cubic upper bound for the extended nonnegative mean of each rule at every positive odd size at or above the threshold.",
+      "correspondence": "Finite sums represent the uniform starting distribution and the uniform update choices. Homogeneity is absorbing, so the probability of nonhomogeneity after each step gives the corresponding tail of the first hitting time.",
+      "definitions": "Sections One and Two specify the cyclic binary ring, the local indices, and uniform asynchronous site selection. Section Three, subsections Five and Six specify both activation predicates. Section Four defines the mean over uniform initial states in microsteps.",
+      "hypotheses": "Ring sizes are positive and odd. A run fixes one of the two rules, starts from a uniform labelled binary configuration, and makes independent uniform site choices at each microstep.",
+      "reviewer": "site-review-X2GKwqiEPYNEHLXdZf5TJMWzw-PhJYS_Y5GFo8poX2w",
+      "scope": "The conjecture concerns the asymptotic upper bound for HB and HC. The same section separately asks about exact equality of the means for F and HA, correctness at every odd length, and exact evaluation.",
+      "source_statement": "Section Four, subsection One, page Eight of arXiv version one explicitly asks for a proof of a cubic average classification time upper bound for both of Hoffmann’s rules HB and HC."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its transition, indicator, recurrence, and mean locally. It uses the paper’s cyclic update, two rule predicates, and performance measure.",
+    "domains": "Ring lengths and microstep indices are natural numbers, locations are cyclic finite residues, and configurations assign a Boolean state to every location. The mean takes values in the extended nonnegative reals.",
+    "nonvacuity": "For every threshold there are arbitrarily large positive odd lengths. All two valued assignments participate, and mixed configurations have a positive time zero tail when the length exceeds one.",
+    "preparer": "site-publication-8b2634d3f25463b1348c0047d45da9c98a907af8",
+    "reviewer": "site-review-X2GKwqiEPYNEHLXdZf5TJMWzw-PhJYS_Y5GFo8poX2w",
+    "source_sha256": "031ce2440697ed362444e30bd6fe807eb3587342d805c2215f3b721fbb9913b4",
+    "target_digest": "d1a56e0c85d81f1b6bbffcc1d649a363b5c40982333dd70645ced3ada7fd1900"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rolf Hoffmann"
+    ],
+    "locator": "Section Four, subsection One, page Eight",
+    "path": "README.md",
+    "prior_credit": "Rolf Hoffmann defined both rules and proposed the cubic upper bound based on simulations. His paper cites Nazim Fatès for the balanced parity rule used for comparison.",
+    "revision": "8b2634d3f25463b1348c0047d45da9c98a907af8",
+    "sha256": "031ce2440697ed362444e30bd6fe807eb3587342d805c2215f3b721fbb9913b4"
+  },
+  "source_digest": "031ce2440697ed362444e30bd6fe807eb3587342d805c2215f3b721fbb9913b4",
+  "sources": {
+    "README.md": {
+      "sha256": "031ce2440697ed362444e30bd6fe807eb3587342d805c2215f3b721fbb9913b4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (bound : ℝ) (threshold : ℕ), 0 < bound ∧\n    ∀ (n : ℕ) [NeZero n], Odd n → threshold ≤ n →\n      ∀ useRightNeighbor : Bool,\n        let step (x : Fin n → Bool) (i : Fin n) : Fin n → Bool :=\n          let left := x (i - 1)\n          let center := x i\n          let right := x (i + 1)\n          let farRight := x (i + 2)\n          if (center == right) &&\n              ((left != center) || (useRightNeighbor && (right != farRight))) then\n            fun j => if j = i ∨ j = i + 1 then !x j else x j\n          else x\n        let live (x : Fin n → Bool) : ℚ :=\n          if ∀ i : Fin n, x i = x 0 then 0 else 1\n        let survival : ℕ → (Fin n → Bool) → ℚ :=\n          Nat.rec (motive := fun _ => (Fin n → Bool) → ℚ) live\n            (fun _ previous x =>\n              (Finset.sum Finset.univ (fun i : Fin n => previous (step x i))) / (n : ℚ))\n        let mean : ENNReal :=\n          tsum (fun t : ℕ =>\n            ENNReal.ofReal\n              ((Finset.sum Finset.univ (fun x : Fin n → Bool => (survival t x : ℝ))) /\n                (2 : ℝ) ^ n))\n        mean ≤ ENNReal.ofReal (bound * (n : ℝ) ^ 3)\n",
+    "state": "preparing",
+    "target_digest": "d1a56e0c85d81f1b6bbffcc1d649a363b5c40982333dd70645ced3ada7fd1900"
+  },
+  "target_id": "proposition"
+}
